@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yichen Tang · Chemistry &amp; machine learning</title>
-  <meta name="description" content="Yichen Tang studies asymmetric nickel catalysis at Lanzhou University. Explore NiAsymCoupling, a reaction database, and TLC Pool, a manual chromatography planner.">
+  <meta name="description" content="Yichen Tang is a chemistry undergraduate at Lanzhou University working on nickel catalysis, transition-state searches, chiral molecular representations and laboratory automation.">
   <meta name="theme-color" content="#f8f7f1">
   <meta name="theme-color" content="#121f1a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ethantang2005.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <meta property="og:title" content="Yichen Tang · Chemistry &amp; machine learning">
-  <meta property="og:description" content="Research on asymmetric catalysis, open reaction data and tools for the chemistry lab.">
+  <meta property="og:description" content="Nickel catalysis, chirality and machine learning, thin-film spectroscopy and scientific software.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ethantang2005.github.io/">
   <meta property="og:image" content="https://ethantang2005.github.io/assets/preview.png">
@@ -29,7 +29,7 @@
         "url": "https://ethantang2005.github.io/",
         "sameAs": ["https://github.com/EthanTang2005"],
         "affiliation": {"@type": "CollegeOrUniversity", "name": "Lanzhou University"},
-        "knowsAbout": ["Asymmetric catalysis", "Chemical machine learning", "Laboratory automation"]
+        "knowsAbout": ["Asymmetric catalysis", "Transition-state searches", "Chemical machine learning", "Laboratory automation", "Spectroscopy"]
       }
     }
   </script>
@@ -41,8 +41,8 @@
       <img src="assets/mark.svg" width="40" height="40" alt="">
     </a>
     <nav aria-label="Main">
-      <a href="#projects">Projects</a>
       <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
       <a href="#background">Background</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -54,39 +54,94 @@
       <div class="intro">
         <p class="overline"><span class="rule"></span> Chemistry · Lanzhou University</p>
         <h1 id="name">Yichen <em>Tang</em></h1>
-        <p class="lead">I study how the shape of a ligand influences which enantiomer a nickel catalyst favors.</p>
-        <p>I’m a chemistry undergraduate in the Cuiying Honors Program. I build machine learning models for asymmetric catalysis and software for the lab.</p>
+        <p class="lead">I study how chiral ligands control selectivity in nickel-catalyzed cross-coupling.</p>
+        <p>I’m a chemistry undergraduate in the Cuiying Honors Program. My thesis combines transition-state searches with machine learning. I also help develop automated measurements for organic thin films.</p>
         <div class="actions">
-          <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-          <a href="#contact">Get in touch</a>
+          <a class="button" href="#research">Recent work <span aria-hidden="true">↓</span></a>
+          <a href="#projects">Open projects</a>
         </div>
       </div>
 
-      <figure id="ligand" aria-label="Two views of ligand L21">
+      <figure id="ligand" aria-label="Ligand L21 and its mirror image">
         <fieldset class="viewer">
-          <legend class="sr-only">Choose a view of ligand L21</legend>
+          <legend class="sr-only">Choose a structure to display</legend>
           <input class="sr-only" type="radio" name="view" id="three" aria-label="3D conformer" checked>
           <label for="three">3D</label>
           <input class="sr-only" type="radio" name="view" id="two" aria-label="2D structure">
           <label for="two">2D</label>
+          <input class="sr-only" type="radio" name="view" id="mirror" aria-label="Mirror image of the 3D conformer">
+          <label for="mirror">Mirror</label>
           <div class="drawing">
             <img class="model" src="assets/l21.webp" width="1440" height="979" fetchpriority="high"
                  alt="A computed ball-and-stick conformer of the free bis(oxazoline) ligand L21. Nitrogen is blue and oxygen is red.">
             <img class="structure" src="assets/l21.svg" width="720" height="460"
                  alt="The 2D structure of ligand L21 with an S configuration at both stereocenters.">
+            <img class="reflection" src="assets/l21-mirror.webp" width="1440" height="979" fetchpriority="low"
+                 alt="The calculated mirror image of L21. Reflection changes both stereocenters from S to R.">
           </div>
           <div class="caption">
-            <div class="figure-title"><span>L21</span> Bis(oxazoline)</div>
-            <a href="#ligand-source">NiAsymCoupling</a> ·
-            <span class="model">Calculated conformer</span>
-            <span class="structure">2D structure</span>
+            <div class="figure-title">
+              <span class="model">L21 · (S,S)</span>
+              <span class="structure">L21 · (S,S)</span>
+              <span class="reflection">Mirror · (R,R)</span>
+            </div>
+            <a href="#ligand-source">Source and method</a>
           </div>
         </fieldset>
       </figure>
     </section>
 
+    <section class="wrap section" id="research" aria-labelledby="research-title">
+      <div class="section-heading">
+        <h2 id="research-title">Recent work</h2>
+        <time class="overline" datetime="2026-12">December 2026</time>
+      </div>
+
+      <div class="research-grid">
+        <article id="nickel">
+          <p class="overline">Undergraduate thesis</p>
+          <h3>Transition states in nickel catalysis</h3>
+          <p>I built a workflow that generates two starting geometries, one for each face of a carbon radical approaching nickel. I used relaxed <span class="nowrap">GFN2-xTB</span> scans to seed transition-state searches in ORCA.</p>
+          <details>
+            <summary>How I screen candidate structures</summary>
+            <p>I check whether the imaginary vibrational mode moves the atoms involved in the proposed bond change. For selected candidates, I displace the structure in both directions along that mode and optimize again. Connecting each candidate to the intended reactant and product remains an open step.</p>
+            <p>One question I’m exploring is whether nickel can move along an alkyl chain before carbon–carbon bond formation in an aryl–alkyl nickel(III) complex.</p>
+          </details>
+        </article>
+
+        <article id="selectivity">
+          <p class="overline">Chemical machine learning</p>
+          <h3>Predicting selectivity for new ligands</h3>
+          <p>I combined chirality-sensitive <span class="nowrap">Uni-Mol2</span> features with steric and electronic descriptors to predict the magnitude of enantiomeric excess (<span class="nowrap">|<i>ee</i>|</span>). I compared structures representing radical capture, the nickel intermediate and reductive elimination.</p>
+          <details>
+            <summary>How I test a model on unseen ligands</summary>
+            <p>I held out one ligand and all its conformers at a time. Using only the remaining ligands, I fit separate stage weights for learned features and physical descriptors. I also tested regularized multiple kernel learning to adjust the balance between the two feature sets.</p>
+            <p>In this small retrospective study, the model that weighted the intermediate and radical-capture structures equally had the lowest mean absolute error in <span class="nowrap">|<i>ee</i>|</span>. I’ve prepared a blind test with new ligands. Experimental validation is pending.</p>
+            <p>The <a href="#ligand">L21 mirror example</a> illustrates a separate geometry check using a public structure. Renumbering the atoms preserves both configurations. Reflection reverses them. <a href="https://github.com/EthanTang2005/EthanTang2005.github.io/tree/main/examples">Run the RDKit example <span aria-hidden="true">↗</span></a></p>
+          </details>
+        </article>
+
+        <article id="spectroscopy">
+          <p class="overline">Laboratory automation</p>
+          <h3>Thin-film spectroscopy</h3>
+          <p>I’m helping a team at Lanzhou University automate measurements of amplified spontaneous emission (ASE) in organic thin films. I built a 3D model of the setup to help the team review the instrument layout.</p>
+        </article>
+
+        <article id="literature">
+          <p class="overline">Research software</p>
+          <h3>optoclaw-lite</h3>
+          <p>One solar-cell paper can report several efficiencies. I built a literature workbench that links each value to the device, preparation conditions and source paper. Researchers can compare devices side by side and export notes with the references attached.</p>
+        </article>
+      </div>
+
+      <div class="notes" id="notes">
+        <p><strong>NMR data curation</strong> · I matched ¹H and ¹³C spectra to their raw free induction decay (FID) files and indexed them by molecule and nucleus.</p>
+        <p><strong>Research writing</strong> · I drafted a review of supramolecular catalysis in organic synthesis, focusing on how molecular recognition and confinement affect selectivity and product release.</p>
+      </div>
+    </section>
+
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected projects</h2>
+      <h2 id="projects-title">Open projects</h2>
       <div class="projects">
         <article>
           <p class="overline">Reaction database <span>·</span> v2.0.0</p>
@@ -98,12 +153,13 @@
             <a href="https://github.com/EthanTang2005/NiAsymCoupling/blob/v2.0.0/examples/query.py">Python example <span aria-hidden="true">↗</span></a>
           </div>
           <details>
-            <summary>Find the ligand shown above</summary>
-            <p id="ligand-source">Open the SQLite file in the v2.0.0 release and run this query. The <a href="#ligand">two views of L21</a> use the same molecular structure from this record.</p>
+            <summary>Look up L21 and reproduce the mirror test</summary>
+            <p id="ligand-source">The <a href="#ligand">figure at the top</a> uses a bis(oxazoline) ligand from the public dataset. Run this query on the SQLite file in the v2.0.0 release to retrieve its structure and source.</p>
             <pre><code>SELECT ligand_smiles, original_doi
 FROM main_scope_numeric_ee
 WHERE record_id = 'ACS2024-HTE-R001-L21';</code></pre>
             <p>I generated one possible conformation of the free ligand with RDKit ETKDGv3 and optimized it with MMFF94s. The <a href="https://doi.org/10.1021/acscatal.4c04277">original study</a> reports the reaction data.</p>
+            <p>The mirror view reflects the calculated coordinates across the yz plane. Both stereocenters change from S to R. The <a href="https://github.com/EthanTang2005/EthanTang2005.github.io/tree/main/examples">coordinates and Python script</a> let you check this yourself.</p>
           </details>
         </article>
         <article>
@@ -124,33 +180,15 @@ WHERE record_id = 'ACS2024-HTE-R001-L21';</code></pre>
       </div>
     </section>
 
-    <section class="wrap section split" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Current research</h2>
-      <div class="rows">
-        <article>
-          <h3>Can a model handle a new ligand?</h3>
-          <p>I compare molecular descriptors, fingerprints and 3D representations for predicting enantiomeric excess in nickel-catalyzed coupling. I hold out entire ligands during evaluation to see how well a model handles structures it has never encountered.</p>
-        </article>
-        <article>
-          <h3>What does the nickel complex add?</h3>
-          <p>A free ligand can adopt several shapes. I’m building and screening models of nickel complexes to explore which features of the coordination environment help explain selectivity.</p>
-        </article>
-        <article>
-          <h3>How can software help plan experiments?</h3>
-          <p>For Opto-CLAW, I prepare initial 3D molecular conformers and match paper titles and abstracts to their DOIs. My longer-term interest is in self-driving laboratories that use experimental feedback to choose what to test next.</p>
-        </article>
-      </div>
-    </section>
-
     <section class="wrap section split" id="background" aria-labelledby="background-title">
       <div>
         <h2 id="background-title">Background</h2>
-        <p class="tools">Python · SQLite · RDKit · PyTorch<br>scikit-learn · GFN2-xTB · CREST<br>Gaussian · NMR · HPLC · UV–Vis</p>
+        <p class="tools">Python · SQLite · RDKit · PyTorch<br>scikit-learn · GFN2-xTB · CREST<br>ORCA · Gaussian · NMR · HPLC · UV–Vis</p>
       </div>
       <div class="rows">
         <article class="entry">
           <p class="date">2023–2027<br><span>Expected</span></p>
-          <div><h3>Lanzhou University</h3><p>B.S. in Chemistry, Cuiying Honors Program. I work on asymmetric catalysis, chemical machine learning and laboratory automation.</p></div>
+          <div><h3>Lanzhou University</h3><p>B.S. in Chemistry, Cuiying Honors Program. Alongside my thesis, I contribute to Opto-CLAW by preparing 3D molecular conformers and matching paper titles and abstracts to their DOIs.</p></div>
         </article>
         <article class="entry">
           <p class="date">Jan–Mar 2026</p>
@@ -166,7 +204,7 @@ WHERE record_id = 'ACS2024-HTE-R001-L21';</code></pre>
     <section class="wrap section split" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Get in touch</h2>
       <div>
-        <p>I’d be happy to talk about reaction datasets, selectivity prediction or a tool you wish you had in the lab.</p>
+        <p>I’d be happy to talk about nickel catalysis, molecular machine learning or a tool you wish you had in the lab.</p>
         <a class="email" href="mailto:yctang2005@gmail.com">yctang2005@gmail.com <span aria-hidden="true">↗</span></a>
       </div>
     </section>
