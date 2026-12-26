@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yichen Tang · Chemistry &amp; machine learning</title>
-  <meta name="description" content="Yichen Tang is a chemistry undergraduate at Lanzhou University working on nickel catalysis, transition-state searches, chiral molecular representations and laboratory automation.">
+  <title>Yichen Tang · Chemistry, machine learning &amp; AI agents</title>
+  <meta name="description" content="Yichen Tang studies nickel catalysis and machine learning at Lanzhou University and builds AI agents for computational chemistry, task coordination and scientific review.">
   <meta name="theme-color" content="#f8f7f1">
   <meta name="theme-color" content="#121f1a" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://ethantang2005.github.io/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <meta property="og:title" content="Yichen Tang · Chemistry &amp; machine learning">
-  <meta property="og:description" content="Nickel catalysis, chirality and machine learning, thin-film spectroscopy and scientific software.">
+  <meta property="og:title" content="Yichen Tang · Chemistry, machine learning &amp; AI agents">
+  <meta property="og:description" content="Nickel catalysis, molecular machine learning, AI agent development and laboratory automation.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ethantang2005.github.io/">
   <meta property="og:image" content="https://ethantang2005.github.io/assets/preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Yichen Tang, chemistry at Lanzhou University, with a calculated model of a bis(oxazoline) ligand.">
+  <meta property="og:image:alt" content="Yichen Tang, Lanzhou University. Asymmetric catalysis, machine learning and AI agents for chemistry. A calculated model of a bis(oxazoline) ligand accompanies the text.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
@@ -29,7 +29,7 @@
         "url": "https://ethantang2005.github.io/",
         "sameAs": ["https://github.com/EthanTang2005"],
         "affiliation": {"@type": "CollegeOrUniversity", "name": "Lanzhou University"},
-        "knowsAbout": ["Asymmetric catalysis", "Transition-state searches", "Chemical machine learning", "Laboratory automation", "Spectroscopy"]
+        "knowsAbout": ["Asymmetric catalysis", "Transition-state searches", "Chemical machine learning", "AI agent development", "Multi-agent systems", "Laboratory automation", "Spectroscopy"]
       }
     }
   </script>
@@ -42,8 +42,9 @@
     </a>
     <nav aria-label="Main">
       <a href="#research">Research</a>
+      <a href="#agents">AI agents</a>
       <a href="#projects">Projects</a>
-      <a href="#background">Background</a>
+      <a href="#background">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <a class="github" href="https://github.com/EthanTang2005">GitHub <span aria-hidden="true">↗</span></a>
@@ -55,7 +56,7 @@
         <p class="overline"><span class="rule"></span> Chemistry · Lanzhou University</p>
         <h1 id="name">Yichen <em>Tang</em></h1>
         <p class="lead">I study how chiral ligands control selectivity in nickel-catalyzed cross-coupling.</p>
-        <p>I’m a chemistry undergraduate in the Cuiying Honors Program. My thesis combines transition-state searches with machine learning. I also help develop automated measurements for organic thin films.</p>
+        <p>I’m a chemistry undergraduate in the Cuiying Honors Program. My thesis combines transition-state searches with machine learning. I also build <a href="#agents">AI agents</a> to track calculations and coordinate reviews of the results.</p>
         <div class="actions">
           <a class="button" href="#research">Recent work <span aria-hidden="true">↓</span></a>
           <a href="#projects">Open projects</a>
@@ -140,6 +141,47 @@
       </div>
     </section>
 
+    <section class="wrap section" id="agents" aria-labelledby="agents-title">
+      <div class="section-heading">
+        <h2 id="agents-title">AI agent development</h2>
+        <span class="overline">Python · SQLite</span>
+      </div>
+      <div class="research-grid">
+        <article id="agentflow">
+          <p class="overline">Multi-agent coordination</p>
+          <h3>AgentFlow</h3>
+          <p>I built AgentFlow to coordinate Codex agents working on my thesis. It stores task dependencies, file versions and review decisions in SQLite so another agent can pick up an interrupted task.</p>
+          <p>A separate reviewer must accept a task before dependent work can start. If an upstream file changes, AgentFlow flags the affected work for another review.</p>
+        </article>
+        <article id="supervisor">
+          <p class="overline">Computational chemistry</p>
+          <h3>Research supervisor</h3>
+          <p>My research agent monitors long-running ORCA calculations. I built a read-only tool that verifies which process is running and flags outdated status reports.</p>
+          <p>When a job ends, the agent looks for a review of the raw output. The review records which scientific claim the calculation supports and where the evidence falls short.</p>
+        </article>
+      </div>
+      <div class="agent-example" id="agent-example">
+        <div>
+          <p class="overline">Simulated ORCA workflow</p>
+          <h3>Can I use this result in a paper?</h3>
+        </div>
+        <fieldset class="scenario">
+          <legend class="sr-only">Choose a stage of the example calculation</legend>
+          <input class="sr-only" type="radio" id="finished" name="stage" checked>
+          <label for="finished">Job finished</label>
+          <input class="sr-only" type="radio" id="reviewed" name="stage">
+          <label for="reviewed">Review passed</label>
+          <input class="sr-only" type="radio" id="revised" name="stage">
+          <label for="revised">Output changed</label>
+          <div class="verdict" role="status" aria-atomic="true">
+            <p class="finished"><strong>Wait for review.</strong> ORCA has finished. A reviewer still needs to check convergence and confirm that the energy belongs to the intended geometry.</p>
+            <p class="reviewed"><strong>Use the reviewed claim.</strong> The reviewer verified the energy at this geometry. I can report that value, but it alone cannot establish that the geometry is a minimum.</p>
+            <p class="revised"><strong>Review again.</strong> The output file has changed since the review. The supervisor holds the update until a reviewer checks the new version.</p>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Open projects</h2>
       <div class="projects">
@@ -204,7 +246,7 @@ WHERE record_id = 'ACS2024-HTE-R001-L21';</code></pre>
     <section class="wrap section split" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Get in touch</h2>
       <div>
-        <p>I’d be happy to talk about nickel catalysis, molecular machine learning or a tool you wish you had in the lab.</p>
+        <p>I’d be happy to talk about nickel catalysis, molecular machine learning, AI agents for research or a tool you wish you had in the lab.</p>
         <a class="email" href="mailto:yctang2005@gmail.com">yctang2005@gmail.com <span aria-hidden="true">↗</span></a>
       </div>
     </section>

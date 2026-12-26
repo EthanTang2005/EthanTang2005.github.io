@@ -2,7 +2,11 @@
 
 [Research website](https://ethantang2005.github.io/) · [GitHub profile](https://github.com/EthanTang2005)
 
-This is a static site about my work in chemistry and machine learning. Open `index.html` directly to preview it. GitHub Pages publishes the root of `main`. The structure switch, project notes and navigation work without JavaScript.
+This is a static site about my work in chemistry, machine learning and AI agent development. Open `index.html` directly to preview it. GitHub Pages publishes the root of `main`. The interactive examples, project notes and navigation work without JavaScript.
+
+## AI agents for research
+
+The [agent development section](https://ethantang2005.github.io/#agents) describes AgentFlow and a research supervisor for ORCA calculations. The [review example](https://ethantang2005.github.io/#agent-example) uses three simulated states to show when a calculation can support a claim. It runs entirely in the page and has no connection to a live calculation or an agent.
 
 ## The ligand on the homepage
 
