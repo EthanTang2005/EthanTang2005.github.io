@@ -59,7 +59,7 @@
         <p>I’m a chemistry undergraduate in the Cuiying Honors Program. My thesis combines transition-state searches with machine learning. I also build <a href="#agents">AI agents</a> to track calculations and coordinate reviews of the results.</p>
         <div class="actions">
           <a class="button" href="#research">Recent work <span aria-hidden="true">↓</span></a>
-          <a href="#projects">Open projects</a>
+          <a href="#projects">Selected projects</a>
         </div>
       </div>
 
@@ -183,7 +183,69 @@
     </section>
 
     <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Open projects</h2>
+      <h2 id="projects-title">Selected projects</h2>
+      <article class="tennis" id="tennis" aria-labelledby="tennis-title">
+        <div>
+          <p class="overline">Computer vision · Tennis</p>
+          <h3 id="tennis-title">KINETIQ LAB</h3>
+          <p>I built a tennis video analysis tool in TypeScript and React. It uses 33 MediaPipe landmarks to compare the timing of hip, shoulder, elbow and wrist motion across six phases of a swing.</p>
+          <p>Players can track the ball, review footwork frame by frame and correct contact and bounce markers before exporting a narrated replay with captions. The browser processes video locally.</p>
+          <details>
+            <summary>How I check the ball tracker</summary>
+            <p>I use color, motion and continuity across frames to find the ball. The tracker starts a new trail after a camera cut or a long gap. It reports positions in the image. Spin and three-dimensional flight cannot be read from that trail alone.</p>
+            <p>I checked one 1920 × 1080 rally used during development. Of 363 labeled frames, 358 had a prediction within 12 pixels of the reference position and five had no prediction. Another 438 detections were on unlabeled frames. I haven’t tested the tracker on an independent match dataset.</p>
+          </details>
+        </div>
+        <figure id="rally" aria-labelledby="rally-title">
+          <figcaption class="overline" id="rally-title">Simulated rally · Overhead view</figcaption>
+          <fieldset class="scenario shots">
+            <legend class="sr-only">Choose which shots to see on the court</legend>
+            <input class="sr-only" type="radio" name="shot" id="both" checked>
+            <label for="both">Both shots</label>
+            <input class="sr-only" type="radio" name="shot" id="forehand">
+            <label for="forehand">1 · Forehand</label>
+            <input class="sr-only" type="radio" name="shot" id="backhand">
+            <label for="backhand">2 · Backhand</label>
+            <svg class="court" viewBox="0 0 640 340" aria-hidden="true" focusable="false">
+              <rect width="640" height="340" rx="10" fill="#133e36"/>
+              <rect x="53.8" y="47.1" width="532.4" height="245.8" fill="#246154"/>
+              <path d="M53.8 77.8H586.2V262.2H53.8Z" fill="#2c7260"/>
+              <g fill="none" stroke="#e6f3e7" stroke-width="2.2" opacity=".9">
+                <path d="M53.8 47.1H586.2V292.9H53.8ZM53.8 77.8H586.2M53.8 262.2H586.2"/>
+                <path d="M176.6 77.8V262.2M463.4 77.8V262.2M176.6 170H463.4M53.8 170H63M586.2 170H577"/>
+              </g>
+              <path d="M324 32V308" stroke="#103a34" stroke-width="9" opacity=".42"/>
+              <path d="M320 31V309" stroke="#f9faf2" stroke-width="4" stroke-linecap="round"/>
+              <g stroke="#113c32" stroke-width="2" fill="#f8f7f1">
+                <circle cx="320" cy="31" r="5"/><circle cx="320" cy="309" r="5"/>
+              </g>
+              <g class="down-line" color="#ebff79">
+                <path d="M73.6 235L502.3 239.7L566.4 240.4" stroke="#103a34" stroke-width="9" fill="none"/>
+                <path d="M73.6 235L502.3 239.7L566.4 240.4" stroke="currentColor" stroke-width="5" fill="none"/>
+                <path d="M376 227L400 238.6L375.7 250Z" fill="currentColor"/>
+                <circle cx="502.3" cy="239.7" r="9" fill="#173f37" stroke="currentColor" stroke-width="4"/>
+                <circle cx="566.4" cy="240.4" r="6" fill="currentColor"/>
+                <circle cx="73.6" cy="235" r="17" fill="currentColor" stroke="#103a34" stroke-width="2"/>
+                <text x="73.6" y="242">1</text>
+              </g>
+              <g class="crosscourt" color="#ffbe8a">
+                <path d="M566.4 240.4L159.3 134L75.2 112" stroke="#103a34" stroke-width="9" fill="none"/>
+                <path d="M566.4 240.4L159.3 134L75.2 112" stroke="currentColor" stroke-width="5" fill="none"/>
+                <path d="M24 -11L0 0L24 11Z" transform="translate(226 151.4) rotate(14.65)" fill="currentColor"/>
+                <circle cx="159.3" cy="134" r="9" fill="#173f37" stroke="currentColor" stroke-width="4"/>
+                <circle cx="75.2" cy="112" r="6" fill="currentColor"/>
+                <circle cx="566.4" cy="240.4" r="17" fill="currentColor" stroke="#103a34" stroke-width="2"/>
+                <text x="566.4" y="247.4">2</text>
+              </g>
+            </svg>
+            <div class="shot-note" role="status" aria-atomic="true">
+              <p class="both">A forehand down the line draws the opponent wide. The backhand reply crosses into the open court. Rings mark the bounces.</p>
+              <p class="forehand">At 1.40 s, the player on the left hits a forehand down the line. The ball bounces deep on the opponent’s backhand side at 2.37 s.</p>
+              <p class="backhand">At 2.60 s, the player on the right sends a backhand crosscourt. It bounces at 3.50 s, forcing the first player to change direction.</p>
+            </div>
+          </fieldset>
+        </figure>
+      </article>
       <div class="projects">
         <article>
           <p class="overline">Reaction database <span>·</span> v2.0.0</p>

@@ -269,18 +269,39 @@ figure { min-width: 0; align-self: center }
   border: 1px solid var(--line);
   cursor: pointer;
 }
-.scenario label[for="finished"] { border-radius: .3rem 0 0 .3rem }
-.scenario label[for="reviewed"] { border-inline: 0 }
-.scenario label[for="revised"] { border-radius: 0 .3rem .3rem 0 }
+.scenario label:first-of-type { border-radius: .3rem 0 0 .3rem }
+.scenario label:nth-of-type(2) { border-inline: 0 }
+.scenario label:last-of-type { border-radius: 0 .3rem .3rem 0 }
 .scenario label:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .22em }
 .scenario input:checked + label { color: var(--paper); background: var(--ink); border-color: var(--ink) }
 .scenario input:focus-visible + label { z-index: 1 }
-.verdict { display: grid; grid-column: 1 / -1; margin-top: 1.05rem; font-size: .94rem }
+.verdict, .shot-note { display: grid; grid-column: 1 / -1; margin-top: 1.05rem; font-size: .94rem }
 /* Keep the example's height steady as the reader changes stages. */
-.verdict p { grid-area: 1 / 1; visibility: hidden; margin: 0 }
+.verdict p, .shot-note p { grid-area: 1 / 1; visibility: hidden; margin: 0 }
 #finished:checked ~ .verdict .finished,
 #reviewed:checked ~ .verdict .reviewed,
 #revised:checked ~ .verdict .revised { visibility: visible }
+
+.tennis {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  column-gap: 8%;
+  margin-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.tennis:target h3 { color: var(--accent) }
+.tennis details { margin-top: 1.2rem }
+.tennis figure { align-self: start }
+.shots { margin-top: 1rem }
+.court { grid-area: 1 / 1 / 2 / -1; width: 100%; height: auto; margin-bottom: .85rem }
+.court text { fill: #103a34; font: 700 21px var(--sans); text-anchor: middle }
+#forehand:checked ~ .court .crosscourt,
+#backhand:checked ~ .court .down-line { display: none }
+#both:checked ~ .shot-note .both,
+#forehand:checked ~ .shot-note .forehand,
+#backhand:checked ~ .shot-note .backhand { visibility: visible }
+.shot-note { margin-top: .8rem; font-size: .89rem; line-height: 1.55; color: var(--muted) }
 
 .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8%; margin-top: 2.65rem }
 .projects article { position: relative }
@@ -292,7 +313,7 @@ figure { min-width: 0; align-self: center }
   bottom: 0;
   border-left: 1px solid var(--line);
 }
-.projects h3 { margin: .72rem 0 1.15rem; font: 400 clamp(1.9rem, 3.1vw, 2.3rem)/1.25 var(--serif); letter-spacing: -.035em }
+.projects h3, .tennis h3 { margin: .72rem 0 1.15rem; font: 400 clamp(1.9rem, 3.1vw, 2.3rem)/1.25 var(--serif); letter-spacing: -.035em }
 .projects h3 a { text-decoration: none; color: var(--ink) }
 .projects h3 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px }
 .projects h3 span { font: 400 .58em var(--sans); vertical-align: .35em; color: var(--accent) }
@@ -334,7 +355,7 @@ footer > span { margin-right: auto }
   .wrap { width: 91% }
   .hero { gap: 4%; grid-template-columns: 1fr 1fr }
   .overline { letter-spacing: .105em; gap: .5rem }
-  .projects { gap: 6% }
+  .projects, .tennis { gap: 6% }
   .research-grid, .notes { column-gap: 6% }
   .agent-example { gap: 4% }
   .projects article + article::before { left: -6.4% }
@@ -348,7 +369,7 @@ footer > span { margin-right: auto }
   header { display: grid; grid-template-columns: 1fr auto; gap: .45rem 1rem; padding-block: .75rem .38rem }
   .github { grid-area: 1 / 2 }
   nav { grid-column: 1 / -1; margin-left: 0; justify-content: space-between; gap: .4rem; flex-wrap: wrap }
-  .hero, .projects, .split { grid-template-columns: minmax(0, 1fr); gap: 2.15rem }
+  .hero, .projects, .tennis, .split { grid-template-columns: minmax(0, 1fr); gap: 2.15rem }
   .hero { padding-block: 2.7rem }
   h1 { font-size: clamp(3rem, 12.8vw, 4.9rem); margin: .95rem 0 1.2rem }
   .intro .lead { font-size: clamp(1.35rem, 5.6vw, 1.58rem) }
@@ -358,7 +379,9 @@ footer > span { margin-right: auto }
   .actions { margin-top: 1.35rem }
   figure { width: 100%; max-width: 29rem; margin-inline: auto }
   .drawing { margin-bottom: .8rem }
-  .projects, .research-grid { margin-top: 1.9rem }
+  .projects, .research-grid, .tennis { margin-top: 1.9rem }
+  .tennis { gap: 1.55rem; padding-bottom: 1.9rem }
+  .tennis figure { max-width: none }
   .research-grid, .notes { grid-template-columns: minmax(0, 1fr) }
   .research-grid { row-gap: 1.6rem }
   .agent-example { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.35rem }
@@ -395,7 +418,7 @@ footer > span { margin-right: auto }
   header, footer, .actions, .viewer label, .skip, details:not([open]) { display: none }
   .wrap { width: 100% }
   .hero, .section { padding-block: 1.25rem }
-  .projects article, .entry, .hero { break-inside: avoid }
+  .projects article, .tennis, .entry, .hero { break-inside: avoid }
   .drawing :is(.model, .reflection) { filter: none }
   .caption { grid-column: 1 / -1 }
 }
